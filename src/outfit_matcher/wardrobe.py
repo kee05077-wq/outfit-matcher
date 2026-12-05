@@ -6,6 +6,8 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
+from .colors import PALETTE
+
 CATEGORIES = ("outer", "top", "bottom", "shoes", "accessory")
 SEASONS = ("spring", "summer", "fall", "winter")
 
@@ -21,7 +23,7 @@ class Item:
     seasons: frozenset[str]
 
     def label(self) -> str:
-        return f"{self.id} {self.color} {self.name}"
+        return f"{self.id} {PALETTE[self.color].korean} {self.name}"
 
 
 def load_wardrobe(path: str | Path) -> list[Item]:
@@ -30,6 +32,8 @@ def load_wardrobe(path: str | Path) -> list[Item]:
         for row in csv.DictReader(f):
             if row["category"] not in CATEGORIES:
                 raise ValueError(f"{row['id']}: unknown category {row['category']!r}")
+            if row["color"] not in PALETTE:
+                raise ValueError(f"{row['id']}: unknown color {row['color']!r}")
             seasons = frozenset(s.strip() for s in row["season"].split(";") if s.strip())
             if not seasons <= set(SEASONS):
                 raise ValueError(f"{row['id']}: unknown season in {row['season']!r}")
