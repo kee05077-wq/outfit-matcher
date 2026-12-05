@@ -1,0 +1,62 @@
+id,category,subcategory,brand,name,color,season
+O01,outer,mouton,도프제이슨,하이넥 레더 무톤 자켓,black,winter
+O02,outer,coat,인더로우,울 캐시미어 레더 피코트,navy,fall;winter
+O03,outer,hood_zipup,디미트리블랙,포시즌 에센셜 후드 집업,charcoal,spring;fall
+O04,outer,hood_zipup,칼하트,써멀 후드집업,black,spring;fall
+O06,outer,down_parka,인더로우,구스 다운 파카,black,winter
+O08,outer,coat,키뮤어,캐시미어블렌드 발마칸 코트,black,winter
+T01,top,mockneck_knit,워크온바디오프,세미 오버핏 모크넥 니트,white,spring;fall;winter
+T02,top,mockneck_knit,워크온바디오프,세미 오버핏 모크넥 니트,brown,spring;fall;winter
+T03,top,crop_longsleeve,트릴리온,이중지 크롭 긴팔티,gray,spring;fall;winter
+T04,top,crop_longsleeve,트릴리온,이중지 크롭 긴팔티,brown,spring;fall;winter
+T05,top,longsleeve,알리스,더블립 레이어드 롱슬리브,burgundy,spring;fall;winter
+T06,top,hoodie,앨빈클로,그래픽 후드티,brown,spring;fall
+T07,top,short_knit,수아레,크롭 하프 니트,navy,summer
+T08,top,short_knit,수아레,크롭 하프 니트,black,summer
+T09,top,short_shirt,데케트,슬릿 포켓 반팔 셔츠,black,summer
+T10,top,longsleeve,메종미네드,레이어드 롱슬리브,black,spring;fall;winter
+T12,top,longsleeve,메종미네드,레이어드 롱슬리브,white,spring;fall;winter
+T13,top,shirt,워크온바디오프,오버핏 옥스포드 셔츠,skyblue,spring;fall
+T14,top,tshirt,메종미네드,두들 하트 반팔티,white,summer
+T15,top,tshirt,리우아,세미오버핏 반팔티,white,summer
+T16,top,tshirt,유니폼브릿지,헤비웨이트 포켓 티,black,summer
+T17,top,hoodie,토피,에센셜 후드 스웻셔츠,gray,spring;fall
+T18,top,sweatshirt,무신사 스탠다드,오버사이즈 스웨트셔츠,black,spring;fall;winter
+T19,top,longsleeve,무신사 스탠다드,베이식 긴팔 티셔츠,white,spring;fall;winter
+T22,top,knit,테이크이지,램스울 크루넥 오버니트,ivory,fall;winter
+T23,top,hoodie,커버낫,어센틱 로고 후디,gray,spring;fall
+T24,top,tshirt,이에스엔,세미오버 핏 티셔츠,ivory,summer
+T25,top,knit,인더로우,헨리 니트,beige,fall;winter
+T26,top,knit,인더로우,울 브이넥 니트,gray,fall;winter
+T27,top,longsleeve,마이라이브러리,실키 롱슬리브,charcoal,spring;fall;winter
+T28,top,tshirt,마이라이브러리,실키 반팔티,charcoal,summer
+T30,top,knit,언탭트 스튜디오,오버핏 하찌 라운드 니트,charcoal,fall;winter
+T31,top,knit,언탭트 스튜디오,오버핏 하찌 라운드 니트,navy,fall;winter
+B01,bottom,fatigue,무신사 스탠다드,와이드 퍼티그 팬츠,olive,spring;fall;winter
+B02,bottom,chino,드로우핏,세미 와이드 치노 팬츠,beige,spring;fall;winter
+B03,bottom,slacks,시그니처,더블턱 와이드 슬랙스,gray,spring;summer;fall;winter
+B04,bottom,easy_pants,후브스,커브드 워싱 이지 팬츠,white,summer
+B05,bottom,sweatpants,필루미네이트,헤비 코튼 스웨트 팬츠,gray,spring;fall;winter
+B06,bottom,slacks,모프스,컴포트 와이드 슬랙스,black,spring;fall;winter
+B07,bottom,easy_pants,필루미네이트,린넨 라이크 밴딩 팬츠,skyblue,summer
+B08,bottom,sweatpants,어널러코드,쓰리턱 트레이닝팬츠,black,spring;summer;fall;winter
+B09,bottom,jeans,플랙,스티즈 데님,lightblue_denim,spring;summer;fall;winter
+B10,bottom,sweatpants,미니멀코드,트레이닝 스웨트 팬츠,gray,spring;fall;winter
+B11,bottom,cargo,제멋,와이드 카고팬츠,khaki,spring;summer;fall;winter
+B12,bottom,shorts,라퍼지스토어,유틸리티 카고 쇼츠,black,summer
+B13,bottom,linen_pants,퍼블릭아이콘,워시드 린넨 와이드 팬츠,ivory,summer
+B16,bottom,slacks,에드,롱 와이드 슬랙스,black,spring;summer;fall;winter
+B17,bottom,jeans,마이라이브러리,던가리 데님 팬츠,indigo_denim,spring;summer;fall;winter
+B20,bottom,jeans,비긴202,아크 커브드 데님,black,spring;fall;winter
+B21,bottom,jeans,텍스,커브드 배기 생지 데님,indigo_denim,spring;fall;winter
+S01,shoes,derby,닥터마틴,1461 3홀,black,spring;summer;fall;winter
+S02,shoes,sneakers,나이키,에어 포스 1,black,spring;summer;fall;winter
+S03,shoes,derby,로맨틱무브,베이스먼트 더비,black,spring;summer;fall;winter
+S05,shoes,sneakers,나이키,에어 포스 1,white,spring;summer;fall;winter
+A01,accessory,watch,카시오,메탈 시계,silver,spring;summer;fall;winter
+A02,accessory,bangle,마크-4,글레이즈드 뱅글,silver,spring;summer;fall;winter
+A04,accessory,belt,도프제이슨,하드레더 벨트,black,spring;summer;fall;winter
+A05,accessory,bag,드로우핏,레더 크로스 토트백,black,spring;summer;fall;winter
+A06,accessory,cap,더 드리머,피그먼트 볼캡,charcoal,spring;summer;fall;winter
+A08,accessory,neck_warmer,아웃도어 프로덕츠,플리스 넥워머,black,winter
+A17,accessory,muffler,화이트프로젝트,램스울 머플러,charcoal,fall;winter

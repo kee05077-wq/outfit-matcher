@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Personal photos and shop images stay local. Do not commit them.
+photos/
+*.jpg
+*.jpeg
+*.png
+*.heic
+!docs/images/*.png
+
+# Personal measurements stay local. Only the example file is shared.
+data/measurements.csv
+
+# Web app database, secret key and uploaded photos
+instance/
+*.db

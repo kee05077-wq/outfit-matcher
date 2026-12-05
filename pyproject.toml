@@ -1,0 +1,10 @@
+[project]
+name = "outfit-matcher"
+version = "0.1.0"
+description = "Wardrobe-based outfit recommendation with OpenCV and an open CLIP model"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
