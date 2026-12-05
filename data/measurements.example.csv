@@ -1,0 +1,10 @@
+kind,ref_name,ribbed_cuff,length,shoulder,chest,sleeve,waist,hip,thigh,rise,hem,wrist_max
+outer,예시 자켓 M,,68,54,60,62,,,,,,90
+coat,예시 울 코트 M,,108,50,60,62,,,,,,90
+knit,예시 니트 M,,68,56,60,58,,,,,,
+hoodie,예시 후드티 M,yes,70,56,62,60,,,,,,
+zipup,예시 후드집업 M,yes,70,56,62,61,,,,,,
+sweatshirt,예시 맨투맨 M,yes,70,56,62,58,,,,,,
+tshirt,예시 반팔티 M,,72,54,58,22,,,,,,
+shirt,예시 셔츠 M,,76,48,57,62,,,,,,
+pants,예시 와이드 팬츠 M,,104,,,,40,54,33,31,24,
