@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>옷 추가</h1>
+<div class="card medium">
+  <form method="post" enctype="multipart/form-data" class="row" style="justify-content:center">
+    <div><label for="photo">옷 사진 (AI가 종류와 색을 채워 줍니다)</label>
+      <input id="photo" name="photo" type="file" accept="image/*" required></div>
+    <div style="flex:0"><button>분석하기</button></div>
+  </form>
+  <p class="muted" style="margin-bottom:0">옷만 가운데 오게 찍으면 정확도가 올라갑니다. 처음 분석할 때 AI 모델(약 600MB)을 내려받아 시간이 걸립니다.</p>
+</div>
+
+{% if guess %}
+<h2>AI 분석 결과 <span class="muted">({{ guess.engine }})</span></h2>
+{% if guess.error %}<div class="flash error">{{ guess.error }}</div>{% endif %}
+<div class="card row medium">
+  <div style="flex:0 1 220px"><img class="preview" src="{{ url_for('photo', uid=g.user.id, name=photo_name) }}" alt=""></div>
+  <div>
+    {% if guess.category %}
+    <p>종류: <b>{{ CATEGORY_KO[guess.category] }}</b> ({{ '%.0f'|format(guess.category_score*100) }}%)
+      · 세부: <b>{{ guess.subcategory }}</b> ({{ '%.0f'|format(guess.subcategory_score*100) }}%)</p>
+    {% endif %}
+    {% for c, p in guess.colors %}
+      <div class="row" style="align-items:center; margin:4px 0">
+        <div style="flex:0 0 110px"><span class="swatch" style="background: rgb{{ PALETTE[c].rgb }}"></span>{{ PALETTE[c].korean }}</div>
+        <div class="bar"><span style="width: {{ (p*100)|round }}%"></span></div>
+        <div style="flex:0 0 40px" class="num">{{ '%.0f'|format(p*100) }}%</div>
+      </div>
+    {% endfor %}
+    <p class="muted">틀린 부분은 아래에서 고친 뒤 저장하세요.</p>
+  </div>
+</div>
+{% endif %}
+
+<h2>정보</h2>
+<form method="post" class="card medium">
+  <input type="hidden" name="photo_name" value="{{ photo_name or '' }}">
+  <div class="row">
+    <div><label for="category">종류</label>
+      <select id="category" name="category" onchange="fillSubs()">
+        {% for c in categories %}<option value="{{ c }}" {{ 'selected' if guess and guess.category == c }}>{{ CATEGORY_KO[c] }}</option>{% endfor %}
+      </select></div>
+    <div><label for="subcategory">세부 종류</label><select id="subcategory" name="subcategory"></select></div>
+    <div><label for="color">색</label>
+      <select id="color" name="color">
+        {% for name, c in PALETTE.items() %}<option value="{{ name }}" {{ 'selected' if guess and guess.color == name }}>{{ c.korean }} ({{ name }})</option>{% endfor %}
+      </select></div>
+  </div>
+  <div class="row">
+    <div><label for="brand">브랜드</label><input id="brand" name="brand" type="text"></div>
+    <div><label for="name">이름</label><input id="name" name="name" type="text"></div>
+  </div>
+  <label>계절</label>
+  <div class="checks">
+    {% for s in seasons %}<label><input type="checkbox" name="season_{{ s }}" {{ 'checked' if s == default_season }}>{{ SEASON_KO[s] }}</label>{% endfor %}
+  </div>
+  <div class="actions"><button>저장</button></div>
+</form>
+<script>
+const SUBS = {{ subcategories|tojson }};
+const GUESS = {{ (guess.subcategory if guess and guess.subcategory else '')|tojson }};
+function fillSubs() {
+  const cat = document.getElementById('category').value;
+  const sel = document.getElementById('subcategory');
+  sel.innerHTML = '';
+  for (const s of SUBS[cat]) {
+    const o = document.createElement('option');
+    o.value = o.textContent = s;
+    if (s === GUESS) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+fillSubs();
+</script>
+{% endblock %}

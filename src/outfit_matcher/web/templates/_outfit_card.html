@@ -1,0 +1,17 @@
+{% from "_macros.html" import piece with context %}
+<div class="card outfit {{ 'best' if first }}">
+  <div class="row" style="align-items:center">
+    <div class="score">{{ '%.1f'|format(o.score) }}</div>
+    <div class="muted" style="text-align:right">유채색 {{ o.chromatic_groups()|length }}개</div>
+  </div>
+  <div class="pieces">{% for it in o.items() %}{{ piece(it, photos, g.user.id) }}{% endfor %}</div>
+  <div>{% for r in o.reasons %}<span class="tag">{{ r }}</span>{% endfor %}</div>
+  <form method="post" action="{{ url_for('wear') }}" style="margin-top:10px">
+    <input type="hidden" name="season" value="{{ season }}">
+    <input type="hidden" name="outer" value="{{ o.outer.id if o.outer else '' }}">
+    <input type="hidden" name="top" value="{{ o.top.id }}">
+    <input type="hidden" name="bottom" value="{{ o.bottom.id }}">
+    <input type="hidden" name="shoes" value="{{ o.shoes.id }}">
+    <button class="ghost small">오늘 이거 입음</button>
+  </form>
+</div>

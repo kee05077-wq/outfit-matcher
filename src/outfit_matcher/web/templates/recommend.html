@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import piece with context %}
+{% block body %}
+<h1>코디 추천</h1>
+<form class="card row" method="get" style="justify-content:center">
+  <div><label for="season">계절</label>
+    <select id="season" name="season" onchange="this.form.submit()">
+      {% for s in seasons %}<option value="{{ s }}" {{ 'selected' if s == season }}>{{ SEASON_KO[s] }}</option>{% endfor %}
+    </select></div>
+  {% for cat in ['outer', 'top', 'bottom'] %}
+  <div><label for="{{ cat }}">{{ CATEGORY_KO[cat] }} 고정</label>
+    <select id="{{ cat }}" name="{{ cat }}">
+      <option value="">자동</option>
+      {% for it in by_cat[cat] %}<option value="{{ it.id }}" {{ 'selected' if fixed[cat] == it.id }}>{{ it.id }} {{ PALETTE[it.color].korean }} {{ it.name }}</option>{% endfor %}
+    </select></div>
+  {% endfor %}
+  <div style="flex:0"><button>추천</button></div>
+</form>
+
+{% if not outfits %}<p class="muted center">조건에 맞는 코디가 없습니다. 고정한 옷이나 계절을 바꿔 보세요.</p>{% endif %}
+<div class="grid wide" style="margin-top:16px">
+{% for o in outfits %}
+  {% with first = loop.first %}{% include "_outfit_card.html" %}{% endwith %}
+{% endfor %}
+</div>
+
+{% if history %}
+<h2>최근 착용</h2>
+<div class="card table-wrap"><table>
+  <tr><th>날짜</th><th>아우터</th><th>상의</th><th>하의</th><th>신발</th></tr>
+  {% for h in history %}<tr><td>{{ h.worn_on }}</td><td>{{ h.outer_code or '-' }}</td><td>{{ h.top_code }}</td><td>{{ h.bottom_code }}</td><td>{{ h.shoes_code }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

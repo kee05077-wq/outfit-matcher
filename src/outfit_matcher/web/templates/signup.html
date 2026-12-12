@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}회원가입 · Outfit Matcher{% endblock %}
+{% block body %}
+<h1>회원가입</h1>
+<p class="muted">이메일이나 전화번호는 받지 않습니다.</p>
+<form method="post" class="card narrow">
+  {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+  <label for="username">아이디 (영문·숫자·_.- 3~20자)</label>
+  <input id="username" name="username" type="text" autocomplete="username" required
+         pattern="[A-Za-z0-9_.\-]{3,20}" value="{{ form.get('username', '') }}" autofocus>
+  <label for="display_name">이름 (화면에 보이는 이름, 선택)</label>
+  <input id="display_name" name="display_name" type="text" maxlength="30" value="{{ form.get('display_name', '') }}">
+  <label for="password">비밀번호 (8자 이상)</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+  <label for="password2">비밀번호 확인</label>
+  <input id="password2" name="password2" type="password" autocomplete="new-password" minlength="8" required>
+  <div class="actions"><button class="full">가입하기</button></div>
+  <p class="center muted" style="margin:16px 0 0">이미 계정이 있나요? <a href="{{ url_for('login') }}">로그인</a></p>
+</form>
+{% endblock %}
