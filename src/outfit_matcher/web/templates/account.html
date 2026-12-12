@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}계정 · Outfit Matcher{% endblock %}
+{% block body %}
+<h1>계정</h1>
+<p class="muted">아이디: <b>{{ g.user.name }}</b></p>
+<form method="post" class="card narrow">
+  <h2 style="margin-top:0">비밀번호 바꾸기</h2>
+  {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+  <label for="current">현재 비밀번호</label>
+  <input id="current" name="current" type="password" autocomplete="current-password" required>
+  <label for="password">새 비밀번호 (8자 이상)</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+  <label for="password2">새 비밀번호 확인</label>
+  <input id="password2" name="password2" type="password" autocomplete="new-password" minlength="8" required>
+  <div class="actions"><button class="full">바꾸기</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>AI 스타일리스트</h1>
+<p class="muted">상황을 말로 적으면 내 옷장 안에서만 코디를 고르고, AI(오픈 LLM)가 이유를 설명합니다. 옷 코드(예: O02)를 적으면 그 옷을 고정합니다.</p>
+<form method="get" class="card row medium">
+  <div><label for="q">요청</label>
+    <input id="q" name="q" type="text" value="{{ q }}" placeholder="예: 내일 소개팅인데 네이비 코트 입고 갈 거야" required></div>
+  <div style="flex:0"><button>물어보기</button></div>
+</form>
+
+{% if answer %}
+<p class="muted center" style="margin-top:16px">
+  해석: {{ SEASON_KO[answer.request.season] }}
+  {% if answer.request.occasion == 'dressy' %}· 힘준 날{% elif answer.request.occasion == 'casual' %}· 편한 날{% endif %}
+  {% for c in answer.request.wanted_colors %}· {{ PALETTE[c].korean }}{% endfor %}
+  {% for k, v in answer.request.fixed.items() %}· {{ CATEGORY_KO[k] }} {{ v }} 고정{% endfor %}
+</p>
+
+<div class="card medium center" id="ai" style="margin:16px auto">
+  <b>AI 설명</b>
+  <p id="ai-text" class="muted">AI가 후보를 보고 고르는 중입니다… (컴퓨터에서 직접 돌려서 1분 정도 걸릴 수 있어요)</p>
+  <p class="muted" style="margin:0"><small>규칙 기반 답: {{ answer.message }}</small></p>
+</div>
+
+<div class="grid wide">
+{% for o in answer.outfits %}
+  <div id="cand-{{ loop.index0 }}">{% with first = loop.first %}{% include "_outfit_card.html" %}{% endwith %}</div>
+{% endfor %}
+</div>
+<script>
+(async () => {
+  const body = new FormData();
+  body.append('q', {{ q|tojson }});
+  const el = document.getElementById('ai-text');
+  try {
+    const r = await fetch({{ url_for('stylist_explain')|tojson }}, { method: 'POST', body });
+    const a = await r.json();
+    el.className = '';
+    el.textContent = a.message;
+    el.insertAdjacentHTML('beforeend', '<br><small class="muted">엔진: ' + a.engine.replace(/</g, '&lt;') + '</small>');
+    document.querySelectorAll('.outfit').forEach(c => c.classList.remove('best'));
+    const pick = document.querySelector('#cand-' + a.chosen + ' .outfit');
+    if (pick) pick.classList.add('best');
+  } catch (e) {
+    el.textContent = 'AI 설명을 불러오지 못했습니다. 위 규칙 기반 추천을 참고하세요.';
+  }
+})();
+</script>
+{% endif %}
+{% endblock %}

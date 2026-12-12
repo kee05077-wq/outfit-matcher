@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>기준 옷</h1>
+<p class="muted">잘 맞는 옷의 실측(단면, cm)을 종류별로 하나씩 적어 두면, 새 옷 사이즈를 이 옷과 비교해 고릅니다. 신체 치수는 받지 않습니다.</p>
+{% if refs %}
+<div class="card table-wrap"><table>
+  <tr><th>종류</th><th>옷</th>{% for f in fields %}<th class="num">{{ FIELD_KO[f] }}</th>{% endfor %}<th>시보리</th><th class="num">손목 상한</th></tr>
+  {% for k, r in refs.items() %}
+  <tr><td>{{ k }}</td><td>{{ r.name }}</td>
+    {% for f in fields %}<td class="num">{{ r.values[f] if r.values[f] is not none else '' }}</td>{% endfor %}
+    <td>{{ '예' if r.ribbed_cuff }}</td><td class="num">{{ r.wrist_max or '' }}</td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+<h2>추가 / 수정</h2>
+<form method="post" class="card medium">
+  <div class="row">
+    <div><label for="kind">종류 (같은 종류면 덮어씀)</label>
+      <select id="kind" name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></div>
+    <div><label for="ref_name">옷 이름</label><input id="ref_name" name="ref_name" type="text" placeholder="예: 잘 맞는 후드티 L"></div>
+  </div>
+  <div class="row">
+    {% for f in fields %}<div><label for="{{ f }}">{{ FIELD_KO[f] }}</label><input id="{{ f }}" name="{{ f }}" type="number" step="0.1"></div>{% endfor %}
+  </div>
+  <div class="row">
+    <div><label for="wrist_max">손목위치 상한 (선택)</label><input id="wrist_max" name="wrist_max" type="number" step="0.1"></div>
+    <div class="checks" style="padding-bottom:8px"><label><input type="checkbox" name="ribbed_cuff">시보리(고무단) 소매</label></div>
+  </div>
+  <p class="muted">상의는 총장·어깨·가슴·소매, 바지는 총장·허리·엉덩이·허벅지·밑위·밑단을 채우면 됩니다.</p>
+  <div class="actions"><button>저장</button></div>
+</form>
+{% endblock %}

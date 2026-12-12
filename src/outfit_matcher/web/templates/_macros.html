@@ -1,0 +1,14 @@
+{% macro swatch(color) -%}
+<span class="swatch" style="background: rgb{{ PALETTE[color].rgb }}"></span>
+{%- endmacro %}
+
+{% macro piece(it, photos, uid) -%}
+<div class="item">
+  {% if photos.get(it.id) %}<img src="{{ url_for('photo', uid=uid, name=photos[it.id]) }}" alt="">
+  {% else %}<div class="big-swatch" style="background: rgb{{ PALETTE[it.color].rgb }}"></div>{% endif %}
+  <div>
+    <div>{{ it.name or it.subcategory }}</div>
+    <div class="muted">{{ swatch(it.color) }}{{ PALETTE[it.color].korean }} · {{ it.brand }} <span class="code">{{ it.id }}</span></div>
+  </div>
+</div>
+{%- endmacro %}

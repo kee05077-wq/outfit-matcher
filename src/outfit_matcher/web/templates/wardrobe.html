@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import piece with context %}
+{% block body %}
+<h1>내 옷장</h1>
+<div class="section-head"><a class="btn" href="{{ url_for('add') }}">+ 옷 추가</a></div>
+{% for cat, items in groups.items() %}
+  <h2>{{ CATEGORY_KO[cat] }} <span class="muted">{{ items|length }}</span></h2>
+  {% if not items %}<p class="muted">아직 없습니다.</p>{% endif %}
+  <div class="grid">
+  {% for it in items %}
+    <div class="card">
+      {{ piece(it, photos, g.user.id) }}
+      <div style="margin-top:6px">
+        {% for s in ['spring','summer','fall','winter'] if s in it.seasons %}<span class="tag">{{ SEASON_KO[s] }}</span>{% endfor %}
+        <form class="inline" method="post" action="{{ url_for('delete_item', code=it.id) }}" onsubmit="return confirm('{{ it.id }} 삭제할까요?')">
+          <button class="ghost small" style="float:right">삭제</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% endfor %}
+{% endblock %}

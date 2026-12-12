@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>취향</h1>
+<form method="post" class="card medium">
+  <label for="max_colors">한 코디에 쓸 유채색 최대 개수 (블랙·화이트·그레이·차콜은 안 셈)</label>
+  <input id="max_colors" name="max_colors" type="number" min="0" max="4" value="{{ prefs.max_colors }}">
+  <label for="avoid_pairs">피하고 싶은 상·하의 색 조합 (쉼표로 구분, 예: brown+beige, blue+olive)</label>
+  <input id="avoid_pairs" name="avoid_pairs" type="text" value="{{ pairs }}">
+  <p class="muted">색 계열 이름: black, gray, white, beige, brown, olive, blue, burgundy, red, green, yellow, pink</p>
+  <div class="actions"><button>저장</button></div>
+</form>
+{% endblock %}

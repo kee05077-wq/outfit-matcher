@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>쇼핑몰에서 가져오기</h1>
+{% if cands is none %}
+<div class="card medium">
+  <ol style="margin-top:0">
+    <li>쇼핑몰에 로그인한 상태로 <b>장바구니</b>나 <b>주문 내역</b> 페이지를 엽니다.</li>
+    <li><b>F12</b> → Elements 탭 → 맨 위 <code>&lt;html&gt;</code>에서 우클릭 → Copy → <b>Copy outerHTML</b>.
+      (또는 <b>Ctrl+U</b>로 소스 보기 후 전체 복사. 화면 글자를 그냥 복사해 붙여도 됩니다.)</li>
+    <li>아래에 붙여 넣고 <b>분석</b>을 누르면, 옷으로 보이는 상품을 골라 종류·색을 채웁니다.</li>
+  </ol>
+  <p class="muted">로그인 정보나 쿠키는 보내지 않습니다. 붙여 넣은 내용만 이 컴퓨터에서 읽습니다.
+    "사진으로 판단"을 켜면 상품 사진(공개 이미지 주소)만 내려받아 AI로 색을 봅니다.</p>
+  <form method="post">
+    <label for="base_url">페이지 주소 (선택, 상대 경로 이미지용)</label>
+    <input id="base_url" name="base_url" type="text" placeholder="https://www.example.com/cart">
+    <label for="html">페이지 소스 또는 텍스트</label>
+    <textarea id="html" name="html" required style="min-height:220px"></textarea>
+    <div class="checks" style="margin:10px 0"><label><input type="checkbox" name="use_photo" checked>상품 사진으로도 판단 (느림)</label></div>
+    <div class="actions"><button>분석</button></div>
+  </form>
+</div>
+{% else %}
+<p class="muted center">{{ cands|length }}개 찾았습니다. 맞는 것만 체크하고 틀린 칸을 고친 뒤 추가하세요.</p>
+<form method="post" action="{{ url_for('shop_import_save') }}">
+<div class="grid wide">
+{% for r in cands %}{% set c = r.c %}{% set i = loop.index0 %}
+  <div class="card medium">
+    <label class="checks" style="margin:0 0 8px; color:var(--text)"><input type="checkbox" name="pick" value="{{ i }}" {{ 'checked' if c.category and c.color }}> 추가</label>
+    <div class="item">
+      {% if r.photo %}<img src="{{ url_for('photo', uid=g.user.id, name=r.photo) }}" alt="">{% endif %}
+      <div><div>{{ c.name }}</div><div class="muted">{{ c.brand }} {{ c.option }}</div>
+        <span class="tag">{{ r.engine }}</span></div>
+    </div>
+    <input type="hidden" name="photo_{{ i }}" value="{{ r.photo or '' }}">
+    <div class="row">
+      <div><label>종류</label><select name="category_{{ i }}">
+        {% for cat in categories %}<option value="{{ cat }}" {{ 'selected' if c.category == cat }}>{{ CATEGORY_KO[cat] }}</option>{% endfor %}</select></div>
+      <div><label>세부</label><select name="subcategory_{{ i }}">
+        {% for cat, subs in subcategories.items() %}<optgroup label="{{ CATEGORY_KO[cat] }}">{% for s in subs %}<option {{ 'selected' if c.subcategory == s }}>{{ s }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
+      <div><label>색</label><select name="color_{{ i }}">
+        <option value="">모름</option>
+        {% for name, p in PALETTE.items() %}<option value="{{ name }}" {{ 'selected' if c.color == name }}>{{ p.korean }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="row">
+      <div><label>브랜드</label><input type="text" name="brand_{{ i }}" value="{{ c.brand }}"></div>
+      <div><label>이름</label><input type="text" name="name_{{ i }}" value="{{ c.name }}"></div>
+    </div>
+    <div class="checks" style="margin-top:8px">
+      {% for s in seasons %}<label><input type="checkbox" name="season_{{ i }}_{{ s }}" {{ 'checked' if s in c.seasons }}>{{ SEASON_KO[s] }}</label>{% endfor %}
+    </div>
+  </div>
+{% endfor %}
+</div>
+<div class="actions"><button>체크한 옷 추가</button> <a class="btn" href="{{ url_for('shop_import') }}">다시 붙여 넣기</a></div>
+</form>
+{% endif %}
+{% endblock %}
