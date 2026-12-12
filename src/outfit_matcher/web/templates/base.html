@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Outfit Matcher{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('home') }}">Outfit Matcher</a>
+  {% if g.user %}
+  <nav>
+    {% set ep = request.endpoint %}
+    <a href="{{ url_for('wardrobe') }}" class="{{ 'on' if ep == 'wardrobe' }}">내 옷장</a>
+    <a href="{{ url_for('add') }}" class="{{ 'on' if ep == 'add' }}">옷 추가 (AI)</a>
+    <a href="{{ url_for('shop_import') }}" class="{{ 'on' if ep == 'shop_import' }}">쇼핑몰 가져오기</a>
+    <a href="{{ url_for('recommend_page') }}" class="{{ 'on' if ep == 'recommend_page' }}">코디 추천</a>
+    <a href="{{ url_for('stylist') }}" class="{{ 'on' if ep == 'stylist' }}">AI 스타일리스트</a>
+    <a href="{{ url_for('size') }}" class="{{ 'on' if ep == 'size' }}">사이즈 추천</a>
+    <a href="{{ url_for('refs_page') }}" class="{{ 'on' if ep == 'refs_page' }}">기준 옷</a>
+    <a href="{{ url_for('settings') }}" class="{{ 'on' if ep == 'settings' }}">취향</a>
+  </nav>
+  <div class="who">
+    <a href="{{ url_for('account') }}">{{ g.user.display }}</a>
+    <form class="inline" method="post" action="{{ url_for('logout') }}"><button class="ghost small">로그아웃</button></form>
+  </div>
+  {% endif %}
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>
